@@ -1,0 +1,24 @@
+name: Release Gem to RubyGems
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - uses: rubygems/configure-rubygems-credentials@v1
+        with:
+          owner: "257126"
+      - run: |
+          gem build multichain_preflight_validator.gemspec
+          gem push multichain_preflight_validator-*.gem
